@@ -173,6 +173,51 @@ h2{font-size:22px;margin:8px 0 12px}
 .modal p{color:var(--muted)}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
 
+/* ---------- notes ---------- */
+.note{width:100%;min-height:74px;margin-top:12px;resize:vertical;background:#0f0f26;color:var(--text);border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;line-height:1.45;transition:border-color .2s}
+.note:focus{outline:none;border-color:var(--a3);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+.note-lbl{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px;color:var(--dim);font-weight:700}
+.note-lbl .saved{color:var(--ok);opacity:0;transition:opacity .3s}
+.note-lbl .saved.on{opacity:1}
+.has-note{font-size:13px;margin-left:6px}
+
+/* ---------- tools ---------- */
+.sec{margin:26px 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sec h2{margin:0}
+.timer{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;
+  background:linear-gradient(135deg,rgba(255,79,216,.14),rgba(124,92,255,.14));border:1px solid rgba(255,79,216,.4);border-radius:22px;padding:20px}
+.tring{width:170px;height:170px;position:relative}
+.tring svg{transform:rotate(-90deg)}
+.tring .tv{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.tring .tv b{font-size:38px;font-variant-numeric:tabular-nums;display:block;line-height:1}
+.tring .tv small{color:var(--muted);font-size:12px}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.mode{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px}
+.mode.on{background:var(--grad);border-color:transparent}
+.tctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tstat{color:var(--muted);font-size:14px;margin-top:10px}
+.tool .top{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.tool .ic{font-size:26px;width:46px;height:46px;border-radius:13px;background:var(--card2);display:grid;place-items:center;flex:none}
+.tool .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tool .tags span{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(124,92,255,.2);color:#cfc4ff}
+.tool .tip{margin-top:8px;font-size:13px;color:var(--text);background:#0f0f26;border-radius:10px;padding:8px 10px;border-left:3px solid var(--a3)}
+table.cheat{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14px}
+.cheat th,.cheat td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+.cheat th{background:var(--card2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.cheat tr:last-child td{border-bottom:0}
+.cheat code,.kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0f0f26;border:1px solid var(--line);border-radius:7px;padding:2px 7px;font-size:13px;white-space:pre}
+.kbd{display:inline-block;margin:1px 2px}
+.cp{background:none;border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:12px;color:var(--muted)}
+.cp:hover{border-color:var(--a3);color:var(--text)}
+.tpl pre{background:#0f0f26;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12.5px;line-height:1.45;max-height:220px;overflow:auto;
+  white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d8d6ff;margin:10px 0}
+.tpl .row{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{background:none;border:0;border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--card2);color:var(--text)}
+@media (max-width:760px){ .timer{grid-template-columns:1fr;justify-items:center;text-align:center} .modes,.tctrl{justify-content:center} .cheat .hide-m{display:none} }
+
 /* ---------- quiz ---------- */
 .qbtn-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:14px;border-radius:14px;
   background:linear-gradient(135deg,rgba(34,211,238,.12),rgba(124,92,255,.12));border:1px solid rgba(34,211,238,.4)}
@@ -273,6 +318,7 @@ h2{font-size:22px;margin:8px 0 12px}
     <button class="tab" data-v="tests">🧪 Тесты</button>
     <button class="tab" data-v="cards">🧠 Собеседование</button>
     <button class="tab" data-v="job">💼 Поиск работы</button>
+    <button class="tab" data-v="tools">🧰 Инструменты</button>
     <button class="tab" data-v="res">📚 Ресурсы</button>
     <button class="tab" data-v="ach">🏆 Ачивки</button>
   </nav>
@@ -325,6 +371,52 @@ h2{font-size:22px;margin:8px 0 12px}
       <h3>🛟 Запасной план</h3>
       <p>Нет оффера после ~3 месяцев активного поиска и 50+ откликов? Переделай резюме и параллельно иди в IT-поддержку (там есть вакансии без опыта — Unifun, Stefanini). Продолжай автоматизацию и переходи в QA внутри компании.</p>
     </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="view" id="v-tools">
+    <div class="sec"><h2>⏱️ Фокус-таймер</h2></div>
+    <div class="timer">
+      <div class="tring">
+        <svg width="170" height="170" viewBox="0 0 170 170">
+          <circle cx="85" cy="85" r="74" stroke="#22224a" stroke-width="12" fill="none"/>
+          <circle id="tFg" cx="85" cy="85" r="74" stroke="url(#rg)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="464.96" stroke-dashoffset="0"/>
+        </svg>
+        <div class="tv"><div><b id="tTime">25:00</b><small id="tLbl">фокус</small></div></div>
+      </div>
+      <div>
+        <div class="modes" id="tModes"></div>
+        <div style="color:var(--muted);font-size:14px">Метод «Помидоро»: 25 минут учёбы без отвлечений → 5 минут отдыха. Каждые 4 сессии — длинный перерыв. За каждую завершённую фокус-сессию <b style="color:var(--gold)">+15 XP</b>, и день засчитывается в серию 🔥.</div>
+        <div class="tctrl">
+          <button class="btn pri" id="tStart">▶ Старт</button>
+          <button class="btn" id="tReset">↺ Сброс</button>
+          <button class="btn" id="tSkip">⏭ Пропустить</button>
+        </div>
+        <div class="tstat" id="tStat"></div>
+      </div>
+    </div>
+
+    <div class="sec"><h2>📝 Мои заметки к шагам</h2></div>
+    <div class="card">
+      <p>У каждого шага роудмапа (раскрой «подробнее») есть поле для заметок — они сохраняются вместе с прогрессом. Выгрузи все заметки одним Markdown-файлом и положи его в своё хранилище Obsidian.</p>
+      <div class="links" style="margin-top:12px"><button class="btn pri sm" id="notesExport">⬇️ Скачать заметки (.md)</button><span id="notesCount" style="color:var(--muted);font-size:13px;align-self:center"></span></div>
+    </div>
+
+    <div class="sec"><h2>🧰 Утилиты для учёбы и конспектов</h2></div>
+    <div class="grid" id="toolGrid"></div>
+
+    <div class="sec"><h2>✍️ Шпаргалка по Markdown</h2><span style="color:var(--muted);font-size:14px">Главное правило: символ → <b>пробел</b> → текст</span></div>
+    <table class="cheat" id="mdCheat"></table>
+
+    <div class="sec"><h2>⌨️ Горячие клавиши Obsidian</h2><div class="seg" id="osSeg"><button data-os="mac" class="on"> macOS</button><button data-os="win">⊞ Windows</button></div></div>
+    <table class="cheat" id="hkCheat"></table>
+
+    <div class="sec"><h2>📄 Шаблоны для Obsidian</h2></div>
+    <p class="sub" style="margin-top:0">Положи файлы в папку <code class="kbd">Шаблоны</code> своего хранилища → Настройки → Основные плагины → включи «Шаблоны» → укажи эту папку. Вставка: <span class="kbd">Cmd/Ctrl+P</span> → «Шаблоны: вставить шаблон». <code class="kbd">{{date}}</code> и <code class="kbd">{{title}}</code> Obsidian подставит сам.</p>
+    <div class="grid" id="tplGrid"></div>
+
+    <div class="sec"><h2>🗂️ Структура хранилища</h2></div>
+    <div class="card tpl"><p>Папки повторяют этапы роудмапа — так легко ориентироваться.</p><pre id="vaultTree"></pre></div>
   </section>
 
   <!-- RESOURCES -->
@@ -686,6 +778,9 @@ const ACH = [
   {id:"quiz1", i:"🧪", t:"Первый зачёт", d:"Сдай любой тест этапа на 70%+", f:s=>s.quizPassed>=1},
   {id:"quizPerfect", i:"💯", t:"Отличник", d:"Сдай любой тест на 100%", f:s=>s.quizPerfect>=1},
   {id:"quizAll", i:"🎖️", t:"Экзаменатор", d:"Сдай тесты всех этапов", f:s=>s.quizPassed>=Object.keys(QUIZ).length},
+  {id:"focus1", i:"🍅", t:"Первый помидор", d:"Заверши фокус-сессию", f:s=>s.focus>=1},
+  {id:"focus10", i:"🧘", t:"Фокус-мастер", d:"Заверши 10 фокус-сессий", f:s=>s.focus>=10},
+  {id:"notes5", i:"📝", t:"Конспектёр", d:"Сделай заметки к 5 шагам", f:s=>s.notes>=5},
   {id:"xp1000", i:"💎", t:"Тысячник", d:"Набери 1000 XP", f:s=>s.xp>=1000},
   {id:"offer", i:"👑", t:"QA Engineer", d:"Получи оффер", f:s=>s.has("offer")},
 ];
@@ -702,7 +797,8 @@ function load(){
   try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.done) return Object.assign(defaults(),s);}catch(e){}
   return defaults();
 }
-function defaults(){return {done:{},days:[],cards:{},ach:{},quiz:{},open:{p0:true},sound:true};}
+function defaults(){return {done:{},days:[],cards:{},ach:{},quiz:{},notes:{},focus:0,focusMin:0,open:{p0:true},sound:true,os:(/Mac|iPhone|iPad/.test(navigator.platform)?"mac":"win")};}
+const EXP=new Set();
 function save(){ localStorage.setItem(KEY,JSON.stringify(S)); }
 
 const ALL_TASKS = [...PHASES.flatMap(p=>p.tasks.map(t=>({...t,phase:p.id}))), ...JOB.map(t=>({...t,phase:"job"}))];
@@ -710,7 +806,7 @@ const TASK = Object.fromEntries(ALL_TASKS.map(t=>[t.id,t]));
 const ROAD_TOTAL = PHASES.reduce((a,p)=>a+p.tasks.length,0);
 
 function quizXP(){ return Object.values(S.quiz).reduce((a,q)=>a+(q.best>=PASS?Q_XP:0)+(q.best>=100?Q_PERFECT:0),0); }
-function xp(){ return Object.keys(S.done).reduce((a,id)=>a+(TASK[id]?TASK[id].xp:0),0) + known()*10 + quizXP(); }
+function xp(){ return Object.keys(S.done).reduce((a,id)=>a+(TASK[id]?TASK[id].xp:0),0) + known()*10 + quizXP() + (S.focus||0)*15; }
 function known(){ return Object.values(S.cards).filter(v=>v===1).length; }
 function level(x){ let i=0; for(let k=0;k<LEVELS.length;k++) if(x>=LEVELS[k][0]) i=k; return i; }
 function today(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
@@ -728,6 +824,7 @@ function snapshot(){
   const st=streaks();
   const qs=Object.values(S.quiz);
   return {done:Object.keys(S.done).length, xp:xp(), known:known(), bestStreak:st.best,
+    focus:S.focus||0, notes:Object.values(S.notes||{}).filter(v=>v&&v.trim()).length,
     quizPassed:qs.filter(q=>q.best>=PASS).length, quizPerfect:qs.filter(q=>q.best>=100).length,
     phaseDone:Object.fromEntries(PHASES.map(p=>[p.id,phaseDone(p)])), has:id=>!!S.done[id]};
 }
@@ -742,16 +839,18 @@ function linksHTML(links){
 }
 function taskHTML(t){
   const ok=!!S.done[t.id];
-  return `<div class="task ${ok?"ok":""}" data-id="${t.id}">
+  return `<div class="task ${ok?"ok":""} ${EXP.has(t.id)?"exp":""}" data-id="${t.id}">
     <div class="t-row">
       <button class="chk" aria-label="Отметить" data-chk="${t.id}"></button>
       <div class="t-main">
-        <div class="t-title" data-exp="${t.id}">${esc(t.t)}</div>
-        ${(t.d&&t.d.length)||(t.links&&t.links.length)?`<button class="toggle-more" data-exp="${t.id}">▸ подробнее и ссылки</button>`:""}
+        <div class="t-title" data-exp="${t.id}">${esc(t.t)}${S.notes[t.id]?`<span class="has-note" title="Есть заметка">📝</span>`:""}</div>
+        <button class="toggle-more" data-exp="${t.id}">${EXP.has(t.id)?"▾ свернуть":"▸ подробнее, ссылки и заметки"}</button>
       </div>
       <span class="xp-pill">+${t.xp} XP</span>
     </div>
-    <div class="t-more">${t.d&&t.d.length?`<ul>${t.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${linksHTML(t.links)}</div>
+    <div class="t-more">${t.d&&t.d.length?`<ul>${t.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${linksHTML(t.links)}
+      <div class="note-lbl"><span>📝 Мои заметки</span><span class="saved" data-saved="${t.id}">✓ сохранено</span></div>
+      <textarea class="note" data-note="${t.id}" placeholder="Своими словами: что понял, что было сложно, полезные ссылки…">${esc(S.notes[t.id]||"")}</textarea></div>
   </div>`;
 }
 function renderPhases(){
@@ -987,10 +1086,11 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-qclose]")){ closeQuiz(); return; }
   const c=e.target.closest("[data-chk]"); if(c){ toggle(c.dataset.chk,e); return; }
   const x=e.target.closest("[data-exp]"); if(x){ const el=x.closest(".task"); el.classList.toggle("exp");
-    const b=el.querySelector(".toggle-more"); if(b) b.textContent=el.classList.contains("exp")?"▾ свернуть":"▸ подробнее и ссылки"; return; }
+    const id=el.dataset.id; if(el.classList.contains("exp")) EXP.add(id); else EXP.delete(id);
+    const b=el.querySelector(".toggle-more"); if(b) b.textContent=el.classList.contains("exp")?"▾ свернуть":"▸ подробнее, ссылки и заметки"; return; }
   const h=e.target.closest("[data-toggle]"); if(h){ const id=h.dataset.toggle; S.open[id]=!S.open[id]; save(); h.parentElement.classList.toggle("open"); return; }
   const g=e.target.closest("[data-goto]"); if(g){ const t=TASK[g.dataset.goto]; S.open[t.phase]=true; save(); renderAll();
-    const el=document.querySelector(`.task[data-id="${t.id}"]`); el.classList.add("exp");
+    EXP.add(t.id); renderAll(); const el=document.querySelector(`.task[data-id="${t.id}"]`);
     const b=el.querySelector(".toggle-more"); if(b) b.textContent="▾ свернуть";
     el.scrollIntoView({behavior:"smooth",block:"center"}); el.animate([{boxShadow:"0 0 0 0 rgba(34,211,238,.8)"},{boxShadow:"0 0 0 14px rgba(34,211,238,0)"}],{duration:900,iterations:2}); }
 });
@@ -1039,14 +1139,300 @@ $("#exportBtn").onclick=()=>{
 $("#importBtn").onclick=()=>$("#importFile").click();
 $("#importFile").onchange=e=>{
   const f=e.target.files[0]; if(!f) return; const r=new FileReader();
-  r.onload=()=>{ try{ const s=JSON.parse(r.result); if(!s.done) throw 0; S=Object.assign(defaults(),s); save(); renderAll(); showCard(); toast("📂 Прогресс загружен"); }catch(err){ toast("⚠️ Не удалось прочитать файл"); } };
+  r.onload=()=>{ try{ const s=JSON.parse(r.result); if(!s.done) throw 0; S=Object.assign(defaults(),s); save(); renderAll(); renderTools(); showCard(); toast("📂 Прогресс загружен"); }catch(err){ toast("⚠️ Не удалось прочитать файл"); } };
   r.readAsText(f); e.target.value="";
 };
-$("#resetBtn").onclick=()=>{ if(confirm("Сбросить весь прогресс? Это нельзя отменить.")){ S=defaults(); save(); renderAll(); showCard(); toast("♻️ Прогресс сброшен"); } };
+$("#resetBtn").onclick=()=>{ if(confirm("Сбросить весь прогресс? Это нельзя отменить.")){ S=defaults(); save(); renderAll(); renderTools(); showCard(); toast("♻️ Прогресс сброшен"); } };
+
+
+/* =================== TOOLS DATA =================== */
+const TOOLS=[
+ {i:"🟣",t:"Obsidian",p:"Конспекты и своя база знаний: заметки-файлы Markdown, ссылки [[ ]] между темами, граф связей. Работает офлайн.",tags:["конспекты","бесплатно"],tip:"Начни со структуры папок ниже и шаблона «Конспект темы».",u:"https://obsidian.md/"},
+ {i:"🔁",t:"Obsidian Git",p:"Плагин: бэкап и синхронизация хранилища через GitHub. Заодно практика Git из роудмапа.",tags:["плагин","бэкап"],tip:"Настройки → Сторонние плагины → Обзор → «Git».",u:"https://github.com/Vinzent03/obsidian-git"},
+ {i:"🃏",t:"Spaced Repetition",p:"Плагин Obsidian: карточки для повторения прямо из конспектов. Пишешь «Вопрос::Ответ» — он сам напомнит повторить.",tags:["плагин","память"],tip:"Отметь заметку тегом #flashcards и пиши строки вида «Код 404::Not Found».",u:"https://github.com/st3v3nmw/obsidian-spaced-repetition"},
+ {i:"🧠",t:"Anki",p:"Карточки с интервальным повторением: HTTP-коды, термины, английские слова. 10–15 минут в день.",tags:["память","бесплатно"],tip:"На iPhone приложение платное, на Android и в браузере (AnkiWeb) — бесплатно.",u:"https://apps.ankiweb.net/"},
+ {i:"📊",t:"Google Sheets",p:"Тест-кейсы и чек-листы для портфолио — именно в таком виде их ждёт работодатель.",tags:["портфолио"],tip:"Сделай шаблон: ID · Название · Предусловия · Шаги · Ожидаемый результат · Статус.",u:"https://docs.google.com/spreadsheets/"},
+ {i:"🐞",t:"Jira (Free)",p:"Трекер задач и багов — стандарт в компаниях. Заведи свой проект и веди туда найденные баги.",tags:["баг-трекинг"],u:"https://www.atlassian.com/software/jira/free"},
+ {i:"📸",t:"Скриншоты на Mac",p:"Встроено: Cmd+Shift+4 — область, Cmd+Shift+5 — панель скриншотов и запись экрана. Для стрелок и подписей — бесплатный Shottr.",tags:["macOS"],tip:"Cmd+Ctrl+Shift+4 — скриншот сразу в буфер, вставляешь в Obsidian через Cmd+V.",u:"https://shottr.cc/"},
+ {i:"🖼️",t:"Скриншоты на Windows",p:"Win+Shift+S — встроенные «Ножницы». ShareX — бесплатный комбайн: стрелки, размытие, запись GIF/видео.",tags:["Windows"],u:"https://getsharex.com/"},
+ {i:"🎬",t:"Запись экрана",p:"Видео бага убеждает лучше тысячи слов. OBS Studio — бесплатно для любой ОС; на Mac хватает Cmd+Shift+5.",tags:["баг-репорты"],u:"https://obsproject.com/"},
+ {i:"🧩",t:"Excalidraw",p:"Рисовать схемы от руки: жизненный цикл бага, клиент–сервер, архитектура приложения. Есть плагин для Obsidian.",tags:["схемы","бесплатно"],u:"https://excalidraw.com/"},
+ {i:"🗺️",t:"draw.io",p:"Аккуратные диаграммы: таблицы решений, диаграммы состояний для тест-дизайна.",tags:["схемы","бесплатно"],u:"https://app.diagrams.net/"},
+ {i:"🌐",t:"DeepL",p:"Переводчик для английской документации — точнее большинства. Но старайся сначала читать сам.",tags:["английский"],u:"https://www.deepl.com/translator"},
+];
+const MD=[
+ ["# Заголовок","Название заметки (один раз)"],["## Раздел","Раздел, ### — подраздел"],["**жирный**","Жирный текст"],["*курсив*","Курсив"],
+ ["- пункт","Список (Tab — вложить)"],["1. пункт","Нумерованный список"],["- [ ] задача","Чекбокс"],["> цитата","Цитата / важная мысль"],
+ ["`код`","Код в строке"],["```sql","Блок кода (закрыть ``` на новой строке)"],["[[HTTP]]","Ссылка на заметку"],["[[HTTP|текст]]","Ссылка со своим текстом"],
+ ["[[HTTP#Коды ответов]]","Ссылка на раздел"],["![[HTTP]]","Встроить заметку целиком"],["[MDN](https://…)","Ссылка на сайт"],["#sql","Тег"],
+ ["текст[^1]","Сноска (внизу: [^1]: пояснение)"],["| A | B |","Таблица"],["==выделение==","Маркер-выделение"],["---","Горизонтальная линия"],
+];
+const HK=[
+ ["Новая заметка","Cmd N","Ctrl N"],["Быстро открыть заметку","Cmd O","Ctrl O"],["Палитра команд","Cmd P","Ctrl P"],["Поиск по всем заметкам","Cmd Shift F","Ctrl Shift F"],
+ ["Режим чтения / редактирования","Cmd E","Ctrl E"],["Граф","Cmd G","Ctrl G"],["Открыть ссылку в новой вкладке","Cmd клик","Ctrl клик"],["Превью ссылки","Cmd + наведение","Ctrl + наведение"],
+ ["Жирный / курсив","Cmd B / Cmd I","Ctrl B / Ctrl I"],["Вставить ссылку на заметку","[[","[["],["Отметить чекбокс","Cmd Enter","Ctrl Enter"],["Назад / вперёд","Cmd Alt ← / →","Ctrl Alt ← / →"],
+ ["Разделить экран","Cmd + клик по вкладке → «Разделить»","Ctrl + клик → «Разделить»"],["Настройки","Cmd ,","Ctrl ,"],
+];
+const TPL=[
+ {f:"Конспект темы",i:"📘",d:"Основной шаблон для каждой темы роудмапа.",b:`---
+тема: {{title}}
+этап:
+дата: {{date}}
+статус: изучаю
+tags: [qa]
+---
+# {{title}}
+
+## Суть своими словами
+- 
+
+## Ключевые понятия
+- **Термин** — объяснение
+
+## Пример
+\`\`\`
+
+\`\`\`
+
+## Где применяется в работе QA
+- 
+
+## Вопросы с собеседования
+- Вопрос → ответ
+
+## Связанные темы
+- [[ ]]
+
+## Источники
+- `},
+ {f:"Баг-репорт",i:"🐞",d:"Для портфолио и тренировки оформления.",b:`# BUG: {{title}}
+
+**Дата:** {{date}}
+**Severity:** Critical / Major / Minor / Trivial
+**Priority:** High / Medium / Low
+**Окружение:** ОС, браузер/устройство, версия, сборка
+
+## Шаги воспроизведения
+1. 
+2. 
+3. 
+
+## Ожидаемый результат
+
+
+## Фактический результат
+
+
+## Вложения
+- скриншот / видео / логи
+
+## Заметки
+`},
+ {f:"Тест-кейс",i:"✅",d:"Один кейс — одна проверка.",b:`# TC: {{title}}
+
+**ID:** TC-
+**Модуль:**
+**Приоритет:** High / Medium / Low
+**Тип:** позитивный / негативный
+
+## Предусловия
+- 
+
+## Тестовые данные
+- 
+
+| # | Шаг | Ожидаемый результат |
+|---|-----|---------------------|
+| 1 |     |                     |
+| 2 |     |                     |
+
+**Статус:** Pass / Fail / Blocked
+`},
+ {f:"Вопрос с собеседования",i:"🎤",d:"Копи ответы — потом повторяй перед интервью.",b:`# ❓ {{title}}
+
+#собеседование
+
+## Короткий ответ (30 секунд)
+
+
+## Развёрнутый ответ
+
+
+## Пример из практики / портфолио
+
+
+## Подводные камни и уточнения
+- 
+
+## Связанные темы
+- [[ ]]
+`},
+ {f:"Дневник учёбы",i:"📅",d:"Для ежедневных заметок: 2 минуты в конце дня.",b:`# 📅 {{date}}
+
+## Что изучил сегодня
+- 
+
+## Что сделал руками
+- 
+
+## Что было непонятно
+- 
+
+## 🍅 Фокус-сессий:
+## План на завтра
+- [ ] 
+`},
+ {f:"🏠 Главная (оглавление)",i:"🏠",d:"Стартовая заметка со ссылками на все этапы.",b:`# 🏠 QA notes
+
+## Этапы
+- [[01 Фундамент/HTTP|HTTP]] · [[01 Фундамент/DevTools|DevTools]] · [[01 Фундамент/Scrum|Scrum]]
+- [[02 Теория/Виды тестирования|Виды тестирования]] · [[02 Теория/Тест-дизайн|Тест-дизайн]]
+- [[03 Ручное/Баг-репорты|Баг-репорты]] · [[03 Ручное/Тест-кейсы|Тест-кейсы]]
+- [[04 Тех-минимум/SQL|SQL]] · [[04 Тех-минимум/Postman|Postman]] · [[04 Тех-минимум/Git|Git]]
+- [[05 Мобилки/adb|adb]] · [[05 Мобилки/Мобильные проверки|Мобильные проверки]]
+- [[06 Десктоп/Десктоп-проверки|Десктоп-проверки]]
+- [[07 Автоматизация/Playwright|Playwright]] · [[07 Автоматизация/JavaScript|JavaScript]]
+
+## Собеседование
+- [[Собеседования/Список вопросов|Список вопросов]]
+
+## Прогресс
+- Роудмап: https://adolfuc.github.io/QA-roadmap/
+`},
+];
+const VAULT=`QA notes/
+├── 🏠 Главная.md          ← оглавление (шаблон выше)
+├── 00 Входящие/           ← быстрые мысли, разбираешь раз в неделю
+├── 01 Фундамент/          ← HTTP, DevTools, JSON, Scrum
+├── 02 Теория/             ← виды тестирования, тест-дизайн, ISTQB
+├── 03 Ручное/             ← чек-листы, тест-кейсы, баг-репорты
+├── 04 Тех-минимум/        ← SQL, Postman, Git, Linux
+├── 05 Мобилки/            ← Android/iOS, adb, мобильные проверки
+├── 06 Десктоп/            ← установка, окружения, инструменты
+├── 07 Автоматизация/      ← JavaScript, Playwright, CI
+├── Собеседования/         ← вопросы + свои ответы
+├── Дневник/               ← ежедневные заметки
+├── Ошибки и находки/      ← что не получалось и как решил
+├── Вложения/              ← скриншоты (Настройки → Файлы → папка вложений)
+└── Шаблоны/               ← шаблоны отсюда`;
+
+function copyText(txt,btn){
+  const done=()=>{ if(btn){const o=btn.textContent; btn.textContent="✓ скопировано"; setTimeout(()=>btn.textContent=o,1200);} ding(1046,.07,"triangle"); };
+  if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(txt).then(done,()=>fallback());
+  else fallback();
+  function fallback(){ const t=document.createElement("textarea"); t.value=txt; document.body.appendChild(t); t.select(); try{document.execCommand("copy");}catch(e){} t.remove(); done(); }
+}
+function download(name,txt,type="text/markdown"){
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([txt],{type:type+";charset=utf-8"})); a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+const CLIP=[];
+function renderTools(){
+  CLIP.length=0;
+  const clip=t=>{CLIP.push(t); return CLIP.length-1;};
+  $("#toolGrid").innerHTML=TOOLS.map(t=>`<div class="card tool"><div class="top"><div class="ic">${t.i}</div><h3 style="margin:0">${esc(t.t)}</h3></div>
+    <p>${esc(t.p)}</p>${t.tip?`<div class="tip">💡 ${esc(t.tip)}</div>`:""}
+    <div class="tags">${t.tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+    <div class="links"><a class="lnk" href="${t.u}" target="_blank" rel="noopener">🔗 Открыть</a></div></div>`).join("");
+  $("#mdCheat").innerHTML=`<tr><th>Пишешь</th><th>Получаешь</th><th class="hide-m"></th></tr>`+
+    MD.map(([c,d])=>`<tr><td><code>${esc(c)}</code></td><td>${esc(d)}</td><td class="hide-m" style="text-align:right"><button class="cp" data-clip="${clip(c)}">копировать</button></td></tr>`).join("");
+  const os=S.os||"mac";
+  document.querySelectorAll("#osSeg button").forEach(b=>b.classList.toggle("on",b.dataset.os===os));
+  const keys=s=>s.split(" / ").map(part=>part.split(" ").map(k=>`<span class="kbd">${esc(k)}</span>`).join("")).join(" / ");
+  $("#hkCheat").innerHTML=`<tr><th>Действие</th><th>Клавиши</th></tr>`+HK.map(r=>`<tr><td>${esc(r[0])}</td><td>${keys(os==="mac"?r[1]:r[2])}</td></tr>`).join("");
+  $("#tplGrid").innerHTML=TPL.map((t,k)=>`<div class="card tpl"><h3>${t.i} ${esc(t.f)}</h3><p>${esc(t.d)}</p><pre>${esc(t.b)}</pre>
+    <div class="row"><button class="btn sm" data-clip="${clip(t.b)}">📋 Копировать</button><button class="btn sm pri" data-tpl="${k}">⬇️ Скачать .md</button></div></div>`).join("")+
+    `<div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:10px"><h3>📦 Все шаблоны сразу</h3><p>Скачает файлы по одному — положи их в папку «Шаблоны».</p><button class="btn pri" id="tplAll">⬇️ Скачать все</button></div>`;
+  $("#vaultTree").textContent=VAULT;
+  const n=Object.values(S.notes||{}).filter(v=>v&&v.trim()).length;
+  $("#notesCount").textContent= n? `Заметок: ${n}` : "Пока нет заметок — раскрой любой шаг в роудмапе";
+}
+function exportNotes(){
+  const lines=[`# 📝 Заметки QA Quest`,``,`Выгружено: ${today()}`,``];
+  let n=0;
+  for(const p of PHASES){
+    const ts=p.tasks.filter(t=>S.notes[t.id]&&S.notes[t.id].trim()); if(!ts.length) continue;
+    lines.push(`## ${p.emoji} ${p.title}`,``);
+    for(const t of ts){ n++; lines.push(`### ${S.done[t.id]?"✅":"⬜"} ${t.t}`,``,S.notes[t.id].trim(),``); }
+  }
+  const jt=JOB.filter(t=>S.notes[t.id]&&S.notes[t.id].trim());
+  if(jt.length){ lines.push(`## 💼 Поиск работы`,``); for(const t of jt){ n++; lines.push(`### ${t.t}`,``,S.notes[t.id].trim(),``);} }
+  if(!n){ toast("📝 Пока нет заметок для выгрузки"); return; }
+  download(`QA Quest заметки ${today()}.md`, lines.join("\n")); toast(`⬇️ Выгружено заметок: ${n}`);
+}
+
+/* =================== FOCUS TIMER =================== */
+const TMODES=[{k:"focus",l:"🍅 Фокус 25",m:25},{k:"short",l:"☕ Перерыв 5",m:5},{k:"long",l:"🌴 Длинный 15",m:15},{k:"deep",l:"🔥 Глубокий 50",m:50}];
+let TM={mode:"focus",total:25*60,left:25*60,end:0,run:false,iv:null,cycle:0};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function tDraw(){
+  $("#tTime").textContent=fmt(Math.max(0,Math.ceil(TM.left)));
+  const m=TMODES.find(x=>x.k===TM.mode);
+  $("#tLbl").textContent= (TM.mode==="focus"||TM.mode==="deep")?"фокус":"отдых";
+  $("#tFg").style.strokeDashoffset=464.96*(1-TM.left/TM.total);
+  $("#tStart").textContent=TM.run?"⏸ Пауза":(TM.left<TM.total?"▶ Продолжить":"▶ Старт");
+  $("#tModes").innerHTML=TMODES.map(x=>`<button class="mode ${x.k===TM.mode?"on":""}" data-tmode="${x.k}">${x.l}</button>`).join("");
+  const mins=S.focusMin||0;
+  $("#tStat").textContent=`Фокус-сессий: ${S.focus||0} · всего ${Math.floor(mins/60)} ч ${mins%60} мин`;
+  document.title = TM.run? `${fmt(Math.ceil(TM.left))} · ${$("#tLbl").textContent} — QA Quest` : "QA Quest — роудмап в QA Engineer";
+}
+function tSet(k){ const m=TMODES.find(x=>x.k===k); tStop(); TM.mode=k; TM.total=TM.left=m.m*60; tDraw(); }
+function tStop(){ TM.run=false; clearInterval(TM.iv); TM.iv=null; }
+function tTick(){ TM.left=(TM.end-Date.now())/1000; if(TM.left<=0){ TM.left=0; tDone(); } tDraw(); }
+function tDone(){
+  tStop();
+  const wasFocus=TM.mode==="focus"||TM.mode==="deep";
+  if(wasFocus){
+    const wl=level(xp());
+    S.focus=(S.focus||0)+1; S.focusMin=(S.focusMin||0)+Math.round(TM.total/60);
+    const d=today(); if(!S.days.includes(d)) S.days.push(d);
+    TM.cycle++; fanfare(); confetti(innerWidth/2,innerHeight/3,160,1); toast("🍅 Фокус-сессия завершена! +15 XP");
+    if(level(xp())>wl) setTimeout(()=>toast(`⬆️ Новый уровень: ${LEVELS[level(xp())][1]}`),400);
+    checkAch(false); save(); renderAll();
+    notify("🍅 Сессия завершена","Отличная работа! Время отдохнуть.");
+    tSet(TM.cycle%4===0?"long":"short");
+  } else {
+    ding(784,.3,"triangle"); ding(988,.3,"triangle",.25); toast("☕ Перерыв окончен — погнали!");
+    notify("☕ Перерыв окончен","Возвращаемся к учёбе!");
+    tSet("focus");
+  }
+}
+function notify(t,b){ try{ if("Notification" in window && Notification.permission==="granted") new Notification(t,{body:b}); }catch(e){} }
+$("#tStart").onclick=()=>{
+  if(TM.run){ tStop(); tDraw(); return; }
+  if("Notification" in window && Notification.permission==="default") Notification.requestPermission();
+  TM.run=true; TM.end=Date.now()+TM.left*1000; TM.iv=setInterval(tTick,250); ding(660,.08,"triangle"); tDraw();
+};
+$("#tReset").onclick=()=>tSet(TM.mode);
+$("#tSkip").onclick=()=>{ TM.left=0; TM.end=Date.now(); if(TM.mode==="focus"||TM.mode==="deep"){ tSet(TM.cycle%4===3?"long":"short"); } else tSet("focus"); };
+$("#tModes").addEventListener("click",e=>{ const b=e.target.closest("[data-tmode]"); if(b) tSet(b.dataset.tmode); });
+$("#osSeg").addEventListener("click",e=>{ const b=e.target.closest("[data-os]"); if(!b) return; S.os=b.dataset.os; save(); renderTools(); });
+$("#notesExport").onclick=exportNotes;
+$("#tplGrid").addEventListener("click",e=>{
+  const d=e.target.closest("[data-tpl]"); if(d){ const t=TPL[+d.dataset.tpl]; download(t.f.replace(/[^\p{L}\p{N} ]/gu,"").trim()+".md",t.b); return; }
+  if(e.target.id==="tplAll"){ TPL.forEach((t,i)=>setTimeout(()=>download(t.f.replace(/[^\p{L}\p{N} ]/gu,"").trim()+".md",t.b),i*350)); toast("⬇️ Скачиваю шаблоны…"); }
+});
+document.addEventListener("click",e=>{ const c=e.target.closest("[data-clip]"); if(c) copyText(CLIP[+c.dataset.clip],c); });
+
+/* notes autosave */
+let noteT={};
+document.addEventListener("input",e=>{
+  const ta=e.target.closest("[data-note]"); if(!ta) return;
+  const id=ta.dataset.note; S.notes[id]=ta.value;
+  clearTimeout(noteT[id]); noteT[id]=setTimeout(()=>{
+    if(!S.notes[id].trim()) delete S.notes[id];
+    const before=Object.keys(S.ach).length; checkAch(false); save();
+    const s=document.querySelector(`[data-saved="${id}"]`); if(s){ s.classList.add("on"); setTimeout(()=>s.classList.remove("on"),1200); }
+    const title=document.querySelector(`.task[data-id="${id}"] .t-title`);
+    if(title){ const has=title.querySelector(".has-note"); if(S.notes[id]&&!has) title.insertAdjacentHTML("beforeend",`<span class="has-note" title="Есть заметка">📝</span>`); if(!S.notes[id]&&has) has.remove(); }
+    if(Object.keys(S.ach).length>before){ const snap=snapshot(); renderHeader(snap); renderAch(snap); }
+    const n=Object.values(S.notes).filter(v=>v&&v.trim()).length; $("#notesCount").textContent=n?`Заметок: ${n}`:"";
+  },500);
+});
 
 /* =================== INIT =================== */
 checkAch(true); save();
-renderAll(); renderRes(); showCard();
+renderAll(); renderRes(); renderTools(); tDraw(); showCard();
 </script>
 </body>
 </html>
